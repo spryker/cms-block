@@ -11,32 +11,12 @@ use Generated\Shared\Transfer\CmsBlockTransfer;
 
 interface CmsBlockRepositoryInterface
 {
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer|null
-     */
     public function findCmsBlockById(int $idCmsBlock): ?CmsBlockTransfer;
 
-    /**
-     * @return int
-     */
     public function findMaxIdCmsBlock(): int;
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     public function hasKey(string $key): bool;
 
-    /**
-     * @param string $cmsBlockName
-     * @param string $storeName
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer|null
-     */
     public function findCmsBlockWithGlossary(
         string $cmsBlockName,
         string $storeName,

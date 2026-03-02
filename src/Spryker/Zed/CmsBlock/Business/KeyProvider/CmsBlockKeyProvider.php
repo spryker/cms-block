@@ -27,27 +27,16 @@ class CmsBlockKeyProvider implements CmsBlockKeyProviderInterface
      */
     protected $cmsBlockRepository;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockRepositoryInterface $cmsBlockRepository
-     */
     public function __construct(CmsBlockRepositoryInterface $cmsBlockRepository)
     {
         $this->cmsBlockRepository = $cmsBlockRepository;
     }
 
-    /**
-     * @return string
-     */
     public function generateKey(): string
     {
         return $this->getMaxIdBasedKey();
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return string
-     */
     public function generateKeyByIdCmsBlock(int $idCmsBlock): string
     {
         $keyCandidate = $this->suggestCandidate($idCmsBlock);
@@ -82,21 +71,11 @@ class CmsBlockKeyProvider implements CmsBlockKeyProviderInterface
         return $candidate;
     }
 
-    /**
-     * @param int $index
-     *
-     * @return string
-     */
     protected function suggestCandidate(int $index): string
     {
         return sprintf('%s-%d', static::KEY_GENERATOR_PREFIX, $index);
     }
 
-    /**
-     * @param string $candidate
-     *
-     * @return bool
-     */
     protected function isCandidateSuitable(string $candidate): bool
     {
         return !$this->cmsBlockRepository->hasKey($candidate);

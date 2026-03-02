@@ -11,17 +11,7 @@ use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
 
 interface CmsBlockGlossaryWriterInterface
 {
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     public function deleteByCmsBlockId(int $idCmsBlock): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     public function saveGlossary(CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer): CmsBlockGlossaryTransfer;
 }

@@ -37,9 +37,6 @@ class CmsBlockGlossaryKeyGenerator implements CmsBlockGlossaryKeyGeneratorInterf
      */
     protected $glossaryFacade;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToGlossaryInterface $glossaryFacade
-     */
     public function __construct(CmsBlockToGlossaryInterface $glossaryFacade)
     {
         $this->glossaryFacade = $glossaryFacade;
@@ -75,14 +72,6 @@ class CmsBlockGlossaryKeyGenerator implements CmsBlockGlossaryKeyGeneratorInterf
         return $candidate;
     }
 
-    /**
-     * @param int $idCmsBlock
-     * @param string $templateName
-     * @param string $placeholder
-     * @param int $index
-     *
-     * @return string
-     */
     protected function suggestCandidate(int $idCmsBlock, string $templateName, string $placeholder, int $index): string
     {
         $keyName = static::GENERATED_GLOSSARY_KEY_PREFIX . '.';

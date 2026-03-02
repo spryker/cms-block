@@ -22,10 +22,6 @@ class CmsBlockReader implements CmsBlockReaderInterface
      */
     protected $mapper;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface $cmsBlockQueryContainer
-     * @param \Spryker\Zed\CmsBlock\Business\Model\CmsBlockMapperInterface $cmsBlockMapper
-     */
     public function __construct(
         CmsBlockQueryContainerInterface $cmsBlockQueryContainer,
         CmsBlockMapperInterface $cmsBlockMapper
@@ -34,11 +30,6 @@ class CmsBlockReader implements CmsBlockReaderInterface
         $this->mapper = $cmsBlockMapper;
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer|null
-     */
     public function findCmsBlockById(int $idCmsBlock): ?CmsBlockTransfer
     {
         $spyCmsBlock = $this->queryContainer

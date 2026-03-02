@@ -31,10 +31,6 @@ class RenderCmsBlockAsTwigFunctionProvider extends TwigFunctionProvider
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockRepositoryInterface $cmsBlockRepository
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         CmsBlockRepositoryInterface $cmsBlockRepository,
         CmsBlockToStoreFacadeInterface $storeFacade

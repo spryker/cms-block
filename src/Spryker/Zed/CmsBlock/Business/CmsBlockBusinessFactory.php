@@ -44,9 +44,6 @@ use Symfony\Component\Finder\Finder;
  */
 class CmsBlockBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockReaderInterface
-     */
     public function createCmsBlockReader(): CmsBlockReaderInterface
     {
         return new CmsBlockReader(
@@ -55,9 +52,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockMapperInterface
-     */
     public function createCmsBlockMapper(): CmsBlockMapperInterface
     {
         return new CmsBlockMapper(
@@ -65,9 +59,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockWriterInterface
-     */
     public function createCmsBlockWrite(): CmsBlockWriterInterface
     {
         return new CmsBlockWriter(
@@ -82,25 +73,16 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToTouchInterface
-     */
     public function getTouchFacade(): CmsBlockToTouchInterface
     {
         return $this->getProvidedDependency(CmsBlockDependencyProvider::FACADE_TOUCH);
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToEventFacadeInterface
-     */
     public function getEventFacade(): CmsBlockToEventFacadeInterface
     {
         return $this->getProvidedDependency(CmsBlockDependencyProvider::FACADE_EVENT);
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockTemplateManagerInterface
-     */
     public function createCmsBlockTemplateManager(): CmsBlockTemplateManagerInterface
     {
         return new CmsBlockTemplateManager(
@@ -111,9 +93,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockGlossaryManagerInterface
-     */
     public function createCmsBlockGlossaryManager(): CmsBlockGlossaryManagerInterface
     {
         return new CmsBlockGlossaryManager(
@@ -123,9 +102,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockGlossaryWriterInterface
-     */
     public function createCmsBlockGlossaryWriter(): CmsBlockGlossaryWriterInterface
     {
         return new CmsBlockGlossaryWriter(
@@ -138,9 +114,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationWriterInterface
-     */
     public function createCmsBlockStoreRelationWriter(): CmsBlockStoreRelationWriterInterface
     {
         return new CmsBlockStoreRelationWriter(
@@ -149,9 +122,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationReaderInterface
-     */
     public function createCmsBlockStoreRelationReader(): CmsBlockStoreRelationReaderInterface
     {
         return new CmsBlockStoreRelationReader(
@@ -160,33 +130,21 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\KeyProvider\CmsBlockKeyProviderInterface
-     */
     public function createCmsBlockKeyProvider(): CmsBlockKeyProviderInterface
     {
         return new CmsBlockKeyProvider($this->getRepository());
     }
 
-    /**
-     * @return \Symfony\Component\Finder\Finder
-     */
     protected function createFinder(): Finder
     {
         return new Finder();
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockTemplateMapperInterface
-     */
     protected function createCmsBlockTemplateMapper(): CmsBlockTemplateMapperInterface
     {
         return new CmsBlockTemplateMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockGlossaryKeyGeneratorInterface
-     */
     protected function createCmsBlockGlossaryKeyGenerator(): CmsBlockGlossaryKeyGeneratorInterface
     {
         return new CmsBlockGlossaryKeyGenerator(
@@ -194,9 +152,6 @@ class CmsBlockBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationMapperInterface
-     */
     protected function createCmsBlockStoreRelationMapper(): CmsBlockStoreRelationMapperInterface
     {
         return new CmsBlockStoreRelationMapper();

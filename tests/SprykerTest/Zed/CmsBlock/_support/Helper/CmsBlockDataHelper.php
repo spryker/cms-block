@@ -21,11 +21,6 @@ class CmsBlockDataHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function haveCmsBlock(array $seedData = []): CmsBlockTransfer
     {
         $cmsBlockTemplateTransfer = $this->haveCmsBlockTemplate();
@@ -40,12 +35,6 @@ class CmsBlockDataHelper extends Module
         return $cmsBlockTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     * @param array $seedData
-     *
-     * @return void
-     */
     protected function setStoreRelation(CmsBlockTransfer $cmsBlockTransfer, array $seedData = []): void
     {
         if (!isset($seedData[CmsBlockTransfer::STORE_RELATION])) {
@@ -58,11 +47,6 @@ class CmsBlockDataHelper extends Module
         );
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer
-     */
     public function haveCmsBlockTemplate(array $seedData = []): CmsBlockTemplateTransfer
     {
         $cmsBlockTemplateTransfer = (new CmsBlockTemplateBuilder($seedData))->build();
@@ -77,17 +61,11 @@ class CmsBlockDataHelper extends Module
         return $cmsBlockTemplateTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\CmsBlockFacadeInterface
-     */
     protected function getCmsBlockFacade(): CmsBlockFacadeInterface
     {
         return $this->getLocator()->cmsBlock()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlockProductConnector\Business\CmsBlockProductConnectorFacadeInterface
-     */
     public function getCmsBlockProductConnectorFacade(): CmsBlockProductConnectorFacadeInterface
     {
         return $this->getLocator()->cmsBlockProductConnector()->facade();

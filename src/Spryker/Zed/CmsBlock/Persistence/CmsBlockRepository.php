@@ -17,11 +17,6 @@ use Spryker\Zed\PropelOrm\Business\Runtime\ActiveQuery\Criteria;
  */
 class CmsBlockRepository extends AbstractRepository implements CmsBlockRepositoryInterface
 {
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer|null
-     */
     public function findCmsBlockById(int $idCmsBlock): ?CmsBlockTransfer
     {
         $cmsBlockEntity = $this->getFactory()->createCmsBlockQuery()->findOneByIdCmsBlock($idCmsBlock);
@@ -33,9 +28,6 @@ class CmsBlockRepository extends AbstractRepository implements CmsBlockRepositor
         return $this->getFactory()->createCmsBlockMapper()->mapCmsBlockEntityToTransfer($cmsBlockEntity);
     }
 
-    /**
-     * @return int
-     */
     public function findMaxIdCmsBlock(): int
     {
         /** @var int|null $maxIdCmsBlock */
@@ -47,11 +39,6 @@ class CmsBlockRepository extends AbstractRepository implements CmsBlockRepositor
         return $maxIdCmsBlock ?: 0;
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     public function hasKey(string $key): bool
     {
         return $this->getFactory()

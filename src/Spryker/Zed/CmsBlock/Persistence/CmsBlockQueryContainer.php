@@ -274,26 +274,17 @@ class CmsBlockQueryContainer extends AbstractQueryContainer implements CmsBlockQ
             ->joinWithSpyStore();
     }
 
-    /**
-     * @return \Spryker\Zed\Glossary\Persistence\GlossaryQueryContainerInterface
-     */
     protected function getGlossaryQueryContainer(): GlossaryQueryContainerInterface
     {
         return $this->getProvidedDependency(CmsBlockDependencyProvider::QUERY_CONTAINER_GLOSSARY);
     }
 
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockQuery
-     */
     protected function queryCmsBlock(): SpyCmsBlockQuery
     {
         return $this->getFactory()
             ->createCmsBlockQuery();
     }
 
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMappingQuery
-     */
     protected function queryCmsBlockGlossaryKeyMapping(): SpyCmsBlockGlossaryKeyMappingQuery
     {
         return $this->getFactory()

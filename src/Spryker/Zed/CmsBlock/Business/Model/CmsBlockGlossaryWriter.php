@@ -66,14 +66,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
      */
     protected $eventFacade;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface $cmsBlockQueryContainer
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToGlossaryInterface $glossaryFacade
-     * @param \Spryker\Zed\CmsBlock\Business\Model\CmsBlockGlossaryKeyGeneratorInterface $cmsBlockGlossaryKeyGenerator
-     * @param \Spryker\Zed\CmsBlock\Dependency\QueryContainer\CmsBlockToGlossaryQueryContainerInterface $glossaryQueryContainer
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToTouchInterface $touchFacade
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToEventFacadeInterface $eventFacade
-     */
     public function __construct(
         CmsBlockQueryContainerInterface $cmsBlockQueryContainer,
         CmsBlockToGlossaryInterface $glossaryFacade,
@@ -90,11 +82,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         $this->eventFacade = $eventFacade;
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     public function deleteByCmsBlockId(int $idCmsBlock): void
     {
         /** @var \Propel\Runtime\Collection\ObjectCollection $glossaryKeyCollection */
@@ -112,11 +99,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     public function saveGlossary(CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer): CmsBlockGlossaryTransfer
     {
         $this->handleDatabaseTransaction(function () use ($cmsBlockGlossaryTransfer) {
@@ -126,11 +108,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $cmsBlockGlossaryTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer
-     *
-     * @return void
-     */
     protected function saveCmsGlossaryTransaction(CmsBlockGlossaryTransfer $cmsBlockGlossaryTransfer): void
     {
         foreach ($cmsBlockGlossaryTransfer->getGlossaryPlaceholders() as $glossaryPlaceholder) {
@@ -145,11 +122,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         }
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     protected function touchActiveCmsBlock(int $idCmsBlock): void
     {
         if ($this->isCmsBlockActive($idCmsBlock)) {
@@ -178,11 +150,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $cmsBlock->isActive();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer
-     */
     protected function resolveTranslationKey(
         CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
     ): CmsBlockGlossaryPlaceholderTransfer {
@@ -199,11 +166,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $glossaryPlaceholderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return void
-     */
     protected function savePlaceholderTranslations(CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer): void
     {
         $translationKey = $glossaryPlaceholderTransfer->getTranslationKey();
@@ -223,11 +185,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         $glossaryPlaceholderTransfer->setFkGlossaryKey($glossaryKeyEntity->getIdGlossaryKey());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer $placeholderTranslationTransfer
-     *
-     * @return void
-     */
     protected function setDefaultTranslation(CmsBlockGlossaryPlaceholderTranslationTransfer $placeholderTranslationTransfer): void
     {
         if ($placeholderTranslationTransfer->getTranslation() === null) {
@@ -235,12 +192,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer $placeholderTranslationTransfer
-     * @param string $translationKey
-     *
-     * @return \Generated\Shared\Transfer\KeyTranslationTransfer
-     */
     protected function createTranslationTransfer(
         CmsBlockGlossaryPlaceholderTranslationTransfer $placeholderTranslationTransfer,
         string $translationKey
@@ -255,11 +206,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $keyTranslationTransfer;
     }
 
-    /**
-     * @param string $translationKey
-     *
-     * @return \Orm\Zed\Glossary\Persistence\SpyGlossaryKey|null
-     */
     protected function findGlossaryKeyEntityByTranslationKey(string $translationKey): ?SpyGlossaryKey
     {
         return $this->glossaryQueryContainer
@@ -267,11 +213,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
             ->findOne();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return int
-     */
     protected function saveCmsGlossaryKeyMapping(CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer): int
     {
         if ($glossaryPlaceholderTransfer->getIdCmsBlockGlossaryKeyMapping() === null) {
@@ -281,11 +222,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return int
-     */
     protected function createPageKeyMapping(CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer): int
     {
         $this->assertPlaceholderNotAmbiguous(
@@ -300,11 +236,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $cmsGlossaryKeyMappingEntity->getPrimaryKey();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return int
-     */
     protected function updatePageKeyMapping(CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer): int
     {
         $glossaryKeyMappingEntity = $this->getGlossaryKeyMappingById($glossaryPlaceholderTransfer->getIdCmsBlockGlossaryKeyMapping());
@@ -368,11 +299,6 @@ class CmsBlockGlossaryWriter implements CmsBlockGlossaryWriterInterface
         return $mappingEntity;
     }
 
-    /**
-     * @param int $idGlossaryKeyMapping
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMapping|null
-     */
     protected function findGlossaryKeyMappingEntityById(int $idGlossaryKeyMapping): ?SpyCmsBlockGlossaryKeyMapping
     {
         return $this->cmsBlockQueryContainer

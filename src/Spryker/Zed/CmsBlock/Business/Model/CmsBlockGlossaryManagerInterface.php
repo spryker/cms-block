@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
 
 interface CmsBlockGlossaryManagerInterface
 {
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     public function findPlaceholders(int $idCmsBlock): CmsBlockGlossaryTransfer;
 }

@@ -43,9 +43,6 @@ class CmsBlockFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -53,9 +50,6 @@ class CmsBlockFacadeTest extends Unit
         $this->tester->ensureCmsBlockTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testFindCmsBlockById(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock();
@@ -66,9 +60,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertInstanceOf(CmsBlockTransfer::class, $cmsBlockTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testActivateById(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock(['is_active' => false]);
@@ -84,9 +75,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertTrue($cmsBlockTransfer->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testDeactivateById(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock(['is_active' => true]);
@@ -102,9 +90,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertFalse($cmsBlockTransfer->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateCmsBlock(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock();
@@ -119,9 +104,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertSame('Test name', $cmsBlockTransfer->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateCmsBlock(): void
     {
         $cmsBlockTemplateTransfer = $this->tester->haveCmsBlockTemplate();
@@ -136,9 +118,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertNotEmpty($cmsBlockTransfer->getIdCmsBlock());
     }
 
-    /**
-     * @return void
-     */
     public function testFindGlossaryPlaceholders(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock();
@@ -167,9 +146,6 @@ class CmsBlockFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSaveGlossary(): void
     {
         $cmsBlockTransfer = $this->tester->haveCmsBlock();
@@ -196,9 +172,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertNotEmpty($glossary);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateTemplate(): void
     {
         $this->createCmsBlockFacade()
@@ -210,9 +183,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertNotEmpty($cmsBlockTemplateTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindTemplate(): void
     {
         $this->createCmsBlockFacade()
@@ -262,9 +232,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertEquals($modifiedRelationStoreIds, $resultIdStores);
     }
 
-    /**
-     * @return array
-     */
     public function relationUpdate(): array
     {
         return [
@@ -280,9 +247,6 @@ class CmsBlockFacadeTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testCreateCmsBlockSavesStoreRelation(): void
     {
         // Assign
@@ -304,9 +268,6 @@ class CmsBlockFacadeTest extends Unit
         $this->assertEquals($expectedIdStores, $resultIdStores);
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Business\CmsBlockFacadeInterface
-     */
     protected function createCmsBlockFacade(): CmsBlockFacadeInterface
     {
         return $this->tester->getLocator()->cmsBlock()->facade();

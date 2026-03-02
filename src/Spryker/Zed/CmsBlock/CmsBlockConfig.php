@@ -70,13 +70,6 @@ class CmsBlockConfig extends AbstractBundleConfig
         return $templatePaths;
     }
 
-    /**
-     * @param string $templateRelativePath
-     * @param string $twigLayer
-     * @param string $themeName
-     *
-     * @return string
-     */
     protected function getAbsolutePath(
         string $templateRelativePath,
         string $twigLayer,
@@ -130,17 +123,11 @@ class CmsBlockConfig extends AbstractBundleConfig
         ];
     }
 
-    /**
-     * @return string
-     */
     protected function getThemeName(): string
     {
         return '';
     }
 
-    /**
-     * @return string
-     */
     protected function getThemeNameDefault(): string
     {
         return static::THEME_NAME_DEFAULT;

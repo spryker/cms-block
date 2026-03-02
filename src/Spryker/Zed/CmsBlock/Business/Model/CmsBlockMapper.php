@@ -21,19 +21,11 @@ class CmsBlockMapper implements CmsBlockMapperInterface
      */
     protected $cmsBlockStoreRelationMapper;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationMapperInterface $cmsBlockStoreRelationMapper
-     */
     public function __construct(CmsBlockStoreRelationMapperInterface $cmsBlockStoreRelationMapper)
     {
         $this->cmsBlockStoreRelationMapper = $cmsBlockStoreRelationMapper;
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function mapCmsBlockEntityToTransfer(SpyCmsBlock $spyCmsBlock): CmsBlockTransfer
     {
         $cmsBlockTransfer = new CmsBlockTransfer();
@@ -49,12 +41,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock
-     */
     public function mapCmsBlockTransferToEntity(CmsBlockTransfer $cmsBlockTransfer, SpyCmsBlock $spyCmsBlock): SpyCmsBlock
     {
         $spyCmsBlock->fromArray($cmsBlockTransfer->toArray(false));
@@ -62,11 +48,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $spyCmsBlock;
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     protected function createGlossaryTransfer(SpyCmsBlock $spyCmsBlock): CmsBlockGlossaryTransfer
     {
         $cmsBlockGlossary = new CmsBlockGlossaryTransfer();
@@ -79,12 +60,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockGlossary;
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMapping $spyCmsGlossaryKeyMapping
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer
-     */
     protected function createGlossaryPlaceholderTransfer(
         SpyCmsBlock $spyCmsBlock,
         SpyCmsBlockGlossaryKeyMapping $spyCmsGlossaryKeyMapping

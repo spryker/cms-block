@@ -37,11 +37,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
      */
     protected $localeFacade;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface $cmsBlockQueryContainer
-     * @param \Spryker\Zed\CmsBlock\CmsBlockConfig $cmsBlockConfig
-     * @param \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToLocaleInterface $cmsBlockToLocaleFacade
-     */
     public function __construct(
         CmsBlockQueryContainerInterface $cmsBlockQueryContainer,
         CmsBlockConfig $cmsBlockConfig,
@@ -52,11 +47,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         $this->localeFacade = $cmsBlockToLocaleFacade;
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     public function findPlaceholders(int $idCmsBlock): CmsBlockGlossaryTransfer
     {
         $spyCmsBlock = $this->getCmsBlockEntity($idCmsBlock);
@@ -78,11 +68,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         return $glossaryTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate $spyCmsBlockTemplate
-     *
-     * @return array
-     */
     protected function findCmsBlockPlaceholders(SpyCmsBlockTemplate $spyCmsBlockTemplate): array
     {
         $templateFiles = $this->config->getTemplateRealPaths($spyCmsBlockTemplate->getTemplatePath());
@@ -123,22 +108,12 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         return $placeholderMap[1];
     }
 
-    /**
-     * @param string $templateFile
-     *
-     * @return string
-     */
     protected function readTemplateContents(string $templateFile): string
     {
         /** @phpstan-var string */
         return file_get_contents($templateFile);
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock|null
-     */
     protected function getCmsBlockEntity(int $idCmsBlock): ?SpyCmsBlock
     {
         return $this->cmsBlockQueryContainer
@@ -180,11 +155,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         return $glossaryKeyMappingCollection;
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     protected function mapGlossaryTransfer(SpyCmsBlock $spyCmsBlock): CmsBlockGlossaryTransfer
     {
         $glossaryTransfer = $this->createGlossaryTransfer();
@@ -193,20 +163,11 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         return $glossaryTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryTransfer
-     */
     protected function createGlossaryTransfer(): CmsBlockGlossaryTransfer
     {
         return new CmsBlockGlossaryTransfer();
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     * @param string $placeholder
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer
-     */
     protected function mapGlossaryPlaceholderTransfer(
         SpyCmsBlock $spyCmsBlock,
         string $placeholder
@@ -219,13 +180,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         return $glossaryPlaceholderTransfer;
     }
 
-    /**
-     * @param array $glossaryKeyEntityMap
-     * @param string $placeholder
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $glossaryPlaceholderTransfer
-     *
-     * @return void
-     */
     protected function addGlossaryAttributeTranslations(
         array $glossaryKeyEntityMap,
         string $placeholder,
@@ -254,12 +208,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         }
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMapping $glossaryKeyMappingEntity
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer $cmsPlaceholderTranslationTransfer
-     *
-     * @return void
-     */
     protected function setTranslationValue(
         SpyCmsBlockGlossaryKeyMapping $glossaryKeyMappingEntity,
         CmsBlockGlossaryPlaceholderTranslationTransfer $cmsPlaceholderTranslationTransfer
@@ -271,12 +219,6 @@ class CmsBlockGlossaryManager implements CmsBlockGlossaryManagerInterface
         $cmsPlaceholderTranslationTransfer->setTranslation($translationValue);
     }
 
-    /**
-     * @param \Orm\Zed\Glossary\Persistence\SpyGlossaryKey $spyGlossaryKey
-     * @param int $idLocale
-     *
-     * @return string|null
-     */
     protected function findTranslation(SpyGlossaryKey $spyGlossaryKey, int $idLocale): ?string
     {
         foreach ($spyGlossaryKey->getSpyGlossaryTranslations() as $glossaryTranslationEntity) {

@@ -24,9 +24,6 @@ use Twig\TwigFunction;
  */
 class CmsBlockCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Shared\Twig\TwigFunctionProvider
-     */
     public function createRenderCmsBlockAsTwigFunctionProvider(): TwigFunctionProvider
     {
         return new RenderCmsBlockAsTwigFunctionProvider(
@@ -35,9 +32,6 @@ class CmsBlockCommunicationFactory extends AbstractCommunicationFactory
         );
     }
 
-    /**
-     * @return \Twig\TwigFunction
-     */
     public function createRenderCmsBlockAsTwigFunction(): TwigFunction
     {
         $functionProvider = $this->createRenderCmsBlockAsTwigFunctionProvider();
@@ -49,17 +43,11 @@ class CmsBlockCommunicationFactory extends AbstractCommunicationFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\Twig\Loader\FilesystemLoaderInterface
-     */
     public function createTwigFilesystemLoader(): FilesystemLoaderInterface
     {
         return new FilesystemLoader($this->getConfig()->getCmsBlockTemplatePaths(), 'CmsBlock');
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToStoreFacadeInterface
-     */
     public function getStoreFacade(): CmsBlockToStoreFacadeInterface
     {
         return $this->getProvidedDependency(CmsBlockDependencyProvider::FACADE_STORE);

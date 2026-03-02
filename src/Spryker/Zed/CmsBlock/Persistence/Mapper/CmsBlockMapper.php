@@ -19,21 +19,11 @@ use Orm\Zed\Glossary\Persistence\SpyGlossaryTranslation;
 
 class CmsBlockMapper implements CmsBlockMapperInterface
 {
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function mapCmsBlockEntityToTransfer(SpyCmsBlock $cmsBlockEntity): CmsBlockTransfer
     {
         return (new CmsBlockTransfer())->fromArray($cmsBlockEntity->toArray(), true);
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function mapCmsBlockEntityWithRelatedEntitiesToCmsBlockTransfer(
         SpyCmsBlock $cmsBlockEntity
     ): CmsBlockTransfer {
@@ -65,12 +55,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockTransfer->setGlossary($cmsBlockGlossaryTransfer);
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMapping $cmsBlockGlossaryKeyMappingsEntity
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer $cmsBlockGlossaryPlaceholderTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer
-     */
     protected function mapCmsBlockGlossaryKeyMappingsEntityToCmsBlockGlossaryPlaceholderTransfer(
         SpyCmsBlockGlossaryKeyMapping $cmsBlockGlossaryKeyMappingsEntity,
         CmsBlockGlossaryPlaceholderTransfer $cmsBlockGlossaryPlaceholderTransfer
@@ -95,12 +79,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockGlossaryPlaceholderTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\Glossary\Persistence\SpyGlossaryTranslation $glossaryTranslationEntity
-     * @param \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer $cmsBlockGlossaryPlaceholderTranslationTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer
-     */
     protected function mapGlossaryTranslationEntityToCmsBlockGlossaryPlaceholderTranslationTransfer(
         SpyGlossaryTranslation $glossaryTranslationEntity,
         CmsBlockGlossaryPlaceholderTranslationTransfer $cmsBlockGlossaryPlaceholderTranslationTransfer
@@ -110,12 +88,6 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockGlossaryPlaceholderTranslationTransfer->setTranslation($glossaryTranslationEntity->getValue());
     }
 
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate $spyCmsBlockTemplate
-     * @param \Generated\Shared\Transfer\CmsBlockTemplateTransfer $cmsBlockTemplateTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer
-     */
     protected function mapCmsBlockTemplateEntityToTransfer(
         SpyCmsBlockTemplate $spyCmsBlockTemplate,
         CmsBlockTemplateTransfer $cmsBlockTemplateTransfer

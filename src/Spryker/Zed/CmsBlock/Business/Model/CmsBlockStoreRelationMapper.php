@@ -14,11 +14,6 @@ use Orm\Zed\CmsBlock\Persistence\SpyCmsBlock;
 
 class CmsBlockStoreRelationMapper implements CmsBlockStoreRelationMapperInterface
 {
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return \Generated\Shared\Transfer\StoreRelationTransfer
-     */
     public function mapStoreRelationToTransfer(SpyCmsBlock $cmsBlockEntity): StoreRelationTransfer
     {
         $storeTransferCollection = $this->mapStoreTransfers($cmsBlockEntity);

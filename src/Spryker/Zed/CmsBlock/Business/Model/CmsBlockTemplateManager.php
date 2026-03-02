@@ -42,12 +42,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
      */
     protected $finder;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface $cmsBlockQueryContainer
-     * @param \Spryker\Zed\CmsBlock\Business\Model\CmsBlockTemplateMapperInterface $cmsBlockTemplateMapper
-     * @param \Spryker\Zed\CmsBlock\CmsBlockConfig $cmsBlockConfig
-     * @param \Symfony\Component\Finder\Finder $finder
-     */
     public function __construct(
         CmsBlockQueryContainerInterface $cmsBlockQueryContainer,
         CmsBlockTemplateMapperInterface $cmsBlockTemplateMapper,
@@ -60,12 +54,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         $this->finder = $finder;
     }
 
-    /**
-     * @param string $name
-     * @param string $path
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer
-     */
     public function createTemplate(string $name, string $path): CmsBlockTemplateTransfer
     {
         $this->checkTemplatePathDoesNotExist($path);
@@ -79,11 +67,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         return $this->cmsBlockTemplateMapper->mapTemplateEntityToTransfer($template);
     }
 
-    /**
-     * @param string $templatePath
-     *
-     * @return void
-     */
     public function syncTemplate(string $templatePath): void
     {
         $templateFolders = $this->config->getTemplateRealPaths($templatePath);
@@ -114,11 +97,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         }
     }
 
-    /**
-     * @param int $idCmsBlockTemplate
-     *
-     * @return bool
-     */
     public function hasTemplateFileById(int $idCmsBlockTemplate): bool
     {
         $templateEntity = $this->getTemplateById($idCmsBlockTemplate);
@@ -126,11 +104,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         return $this->isTemplateFileExists($templateEntity->getTemplatePath());
     }
 
-    /**
-     * @param int $idCmsBlockTemplate
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate|null
-     */
     public function getTemplateById(int $idCmsBlockTemplate): ?SpyCmsBlockTemplate
     {
         return $this->cmsBlockQueryContainer
@@ -138,11 +111,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
             ->findOne();
     }
 
-    /**
-     * @param string $path
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer|null
-     */
     public function findTemplateByPath(string $path): ?CmsBlockTemplateTransfer
     {
         $spyCmsBlockTemplate = $this->cmsBlockQueryContainer
@@ -175,11 +143,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         }
     }
 
-    /**
-     * @param string $path
-     *
-     * @return bool
-     */
     protected function hasTemplatePath(string $path): bool
     {
         return $this->cmsBlockQueryContainer
@@ -187,11 +150,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
             ->exists();
     }
 
-    /**
-     * @param string $realPath
-     *
-     * @return bool
-     */
     protected function isTemplateFileExists(string $realPath): bool
     {
         $realPaths = $this->config->getTemplateRealPaths($realPath);
@@ -205,12 +163,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         return false;
     }
 
-    /**
-     * @param string $cmsTemplateFolderPath
-     * @param string $folder
-     *
-     * @return array
-     */
     protected function createTemplateForTwigTemplates(string $cmsTemplateFolderPath, string $folder): array
     {
         $templatePaths = [];
@@ -234,11 +186,6 @@ class CmsBlockTemplateManager implements CmsBlockTemplateManagerInterface
         return $templatePaths;
     }
 
-    /**
-     * @param array $paths
-     *
-     * @return void
-     */
     protected function createTemplates(array $paths): void
     {
         foreach ($paths as $path => $filename) {

@@ -90,11 +90,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
      */
     protected $touchFacade;
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     public function activateById(int $idCmsBlock): void
     {
         $this->handleDatabaseTransaction(function () use ($idCmsBlock) {
@@ -103,11 +98,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         });
     }
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     public function deactivateById(int $idCmsBlock): void
     {
         $this->handleDatabaseTransaction(function () use ($idCmsBlock) {
@@ -116,11 +106,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function updateCmsBlock(CmsBlockTransfer $cmsBlockTransfer): CmsBlockTransfer
     {
         $cmsBlockTransfer->requireIdCmsBlock();
@@ -145,11 +130,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         return $cmsBlockTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTransfer
-     */
     public function createCmsBlock(CmsBlockTransfer $cmsBlockTransfer): CmsBlockTransfer
     {
         $cmsBlockTransfer->requireFkTemplate();
@@ -188,11 +168,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         return $spyCmsBlock;
     }
 
-    /**
-     * @param int $idCmsBlockTemplate
-     *
-     * @return void
-     */
     protected function checkTemplateFileExists(int $idCmsBlockTemplate): void
     {
         $templateTransfer = $this->templateManager
@@ -202,12 +177,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
             ->checkTemplateFileExists($templateTransfer->getTemplatePath());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $spyCmsBlock
-     *
-     * @return void
-     */
     protected function updateCmsBlockTransaction(CmsBlockTransfer $cmsBlockTransfer, SpyCmsBlock $spyCmsBlock): void
     {
         $spyCmsBlock = $this->cmsBlockMapper->mapCmsBlockTransferToEntity($cmsBlockTransfer, $spyCmsBlock);
@@ -220,12 +189,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     * @param int $idCmsBlock
-     *
-     * @return void
-     */
     protected function persistStoreRelation(CmsBlockTransfer $cmsBlockTransfer, int $idCmsBlock): void
     {
         if ($cmsBlockTransfer->getStoreRelation() === null) {
@@ -236,11 +199,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         $this->cmsBlockStoreRelationWriter->update($cmsBlockTransfer->getStoreRelation());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     *
-     * @return void
-     */
     protected function updateCmsBlockPluginsTransaction(CmsBlockTransfer $cmsBlockTransfer): void
     {
         foreach ($this->cmsBlockUpdatePlugins as $updatePlugin) {
@@ -248,11 +206,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsBlockTransfer $cmsBlockTransfer
-     *
-     * @return void
-     */
     protected function createCmsBlockTransaction(CmsBlockTransfer $cmsBlockTransfer): void
     {
         $spyCmsBlock = new SpyCmsBlock();
@@ -268,12 +221,6 @@ class CmsBlockWriter implements CmsBlockWriterInterface
         $cmsBlockTransfer->setIdCmsBlock($spyCmsBlock->getIdCmsBlock());
     }
 
-    /**
-     * @param int $idCmsBlock
-     * @param bool $isActive
-     *
-     * @return void
-     */
     protected function updateIsActiveByIdTransaction(int $idCmsBlock, bool $isActive): void
     {
         $spyCmsBlock = $this->getCmsBlockById($idCmsBlock);

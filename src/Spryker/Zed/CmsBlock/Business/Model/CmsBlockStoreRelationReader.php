@@ -22,10 +22,6 @@ class CmsBlockStoreRelationReader implements CmsBlockStoreRelationReaderInterfac
      */
     protected $cmsBlockStoreRelationMapper;
 
-    /**
-     * @param \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface $cmsBlockQueryContainer
-     * @param \Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationMapperInterface $cmsBlockStoreRelationMapper
-     */
     public function __construct(
         CmsBlockQueryContainerInterface $cmsBlockQueryContainer,
         CmsBlockStoreRelationMapperInterface $cmsBlockStoreRelationMapper
@@ -34,11 +30,6 @@ class CmsBlockStoreRelationReader implements CmsBlockStoreRelationReaderInterfac
         $this->cmsBlockStoreRelationMapper = $cmsBlockStoreRelationMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\StoreRelationTransfer
-     */
     public function getStoreRelation(StoreRelationTransfer $storeRelationTransfer): StoreRelationTransfer
     {
         $storeRelationTransfer->requireIdEntity();

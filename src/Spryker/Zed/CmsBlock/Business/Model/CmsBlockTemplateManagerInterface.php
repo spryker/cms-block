@@ -12,11 +12,6 @@ use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate;
 
 interface CmsBlockTemplateManagerInterface
 {
-    /**
-     * @param string $templatePath
-     *
-     * @return void
-     */
     public function syncTemplate(string $templatePath): void;
 
     /**
@@ -36,24 +31,9 @@ interface CmsBlockTemplateManagerInterface
      */
     public function checkTemplateFileExists(string $path): void;
 
-    /**
-     * @param int $idCmsBlockTemplate
-     *
-     * @return bool
-     */
     public function hasTemplateFileById(int $idCmsBlockTemplate): bool;
 
-    /**
-     * @param int $idCmsBlockTemplate
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate|null
-     */
     public function getTemplateById(int $idCmsBlockTemplate): ?SpyCmsBlockTemplate;
 
-    /**
-     * @param string $path
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer|null
-     */
     public function findTemplateByPath(string $path): ?CmsBlockTemplateTransfer;
 }

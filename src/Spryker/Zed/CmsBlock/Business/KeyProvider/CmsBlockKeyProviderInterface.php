@@ -9,15 +9,7 @@ namespace Spryker\Zed\CmsBlock\Business\KeyProvider;
 
 interface CmsBlockKeyProviderInterface
 {
-    /**
-     * @return string
-     */
     public function generateKey(): string;
 
-    /**
-     * @param int $idCmsBlock
-     *
-     * @return string
-     */
     public function generateKeyByIdCmsBlock(int $idCmsBlock): string;
 }

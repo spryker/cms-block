@@ -12,11 +12,6 @@ use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate;
 
 class CmsBlockTemplateMapper implements CmsBlockTemplateMapperInterface
 {
-    /**
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate $spyCmsBlockTemplate
-     *
-     * @return \Generated\Shared\Transfer\CmsBlockTemplateTransfer
-     */
     public function mapTemplateEntityToTransfer(SpyCmsBlockTemplate $spyCmsBlockTemplate): CmsBlockTemplateTransfer
     {
         $cmsBlockTemplateTransfer = new CmsBlockTemplateTransfer();

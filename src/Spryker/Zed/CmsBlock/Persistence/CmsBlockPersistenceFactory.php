@@ -22,41 +22,26 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class CmsBlockPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockQuery
-     */
     public function createCmsBlockQuery(): SpyCmsBlockQuery
     {
         return SpyCmsBlockQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMappingQuery
-     */
     public function createCmsBlockGlossaryKeyMappingQuery(): SpyCmsBlockGlossaryKeyMappingQuery
     {
         return SpyCmsBlockGlossaryKeyMappingQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplateQuery
-     */
     public function createCmsBlockTemplateQuery(): SpyCmsBlockTemplateQuery
     {
         return SpyCmsBlockTemplateQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockStoreQuery
-     */
     public function createCmsBlockStoreQuery(): SpyCmsBlockStoreQuery
     {
         return SpyCmsBlockStoreQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\CmsBlock\Persistence\Mapper\CmsBlockMapperInterface
-     */
     public function createCmsBlockMapper(): CmsBlockMapperInterface
     {
         return new CmsBlockMapper();
