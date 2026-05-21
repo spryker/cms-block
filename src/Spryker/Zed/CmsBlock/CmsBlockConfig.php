@@ -8,6 +8,7 @@
 namespace Spryker\Zed\CmsBlock;
 
 use Spryker\Shared\CmsBlock\CmsBlockConstants;
+use Spryker\Shared\Kernel\KernelConstants;
 use Spryker\Zed\Kernel\AbstractBundleConfig;
 
 class CmsBlockConfig extends AbstractBundleConfig
@@ -31,6 +32,11 @@ class CmsBlockConfig extends AbstractBundleConfig
      * @var string
      */
     protected const THEME_NAME_DEFAULT = 'default';
+
+    /**
+     * @var string
+     */
+    protected const CMS_BLOCK_ABSOLUTE_PATH_PATTERN = '%s/%s/%s/CmsBlock/Theme/%s%s';
 
     /**
      * @api
@@ -76,11 +82,28 @@ class CmsBlockConfig extends AbstractBundleConfig
         string $themeName = self::THEME_NAME_DEFAULT
     ): string {
         $templateRelativePath = str_replace(static::CMS_TWIG_TEMPLATE_PREFIX, '', $templateRelativePath);
+        $primaryNamespace = $this->get(CmsBlockConstants::PROJECT_NAMESPACE);
+        $namespaces = array_unique(array_merge([$primaryNamespace], $this->get(KernelConstants::PROJECT_NAMESPACES)));
+
+        foreach ($namespaces as $namespace) {
+            $path = sprintf(
+                static::CMS_BLOCK_ABSOLUTE_PATH_PATTERN,
+                APPLICATION_SOURCE_DIR,
+                $namespace,
+                $twigLayer,
+                $themeName,
+                $templateRelativePath,
+            );
+
+            if (file_exists($path)) {
+                return $path;
+            }
+        }
 
         return sprintf(
-            '%s/%s/%s/CmsBlock/Theme/%s%s',
+            static::CMS_BLOCK_ABSOLUTE_PATH_PATTERN,
             APPLICATION_SOURCE_DIR,
-            $this->get(CmsBlockConstants::PROJECT_NAMESPACE),
+            $primaryNamespace,
             $twigLayer,
             $themeName,
             $templateRelativePath,
@@ -113,14 +136,26 @@ class CmsBlockConfig extends AbstractBundleConfig
      */
     public function getCmsBlockTemplatePaths(): array
     {
-        return [
-            sprintf(
-                '%s/%s/Shared/CmsBlock/Theme/%s',
+        $paths = [];
+        $primaryNamespace = $this->get(CmsBlockConstants::PROJECT_NAMESPACE);
+        $namespaces = array_unique(array_merge([$primaryNamespace], $this->get(KernelConstants::PROJECT_NAMESPACES)));
+
+        foreach ($namespaces as $projectNamespace) {
+            $path = sprintf(
+                static::CMS_BLOCK_ABSOLUTE_PATH_PATTERN,
                 APPLICATION_SOURCE_DIR,
-                $this->get(CmsBlockConstants::PROJECT_NAMESPACE),
+                $projectNamespace,
+                'Shared',
                 static::THEME_NAME_DEFAULT,
-            ),
-        ];
+                '',
+            );
+
+            if (is_dir($path)) {
+                $paths[] = $path;
+            }
+        }
+
+        return $paths;
     }
 
     protected function getThemeName(): string
