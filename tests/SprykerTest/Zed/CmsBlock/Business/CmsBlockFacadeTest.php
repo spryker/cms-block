@@ -8,12 +8,22 @@
 namespace SprykerTest\Zed\CmsBlock\Business;
 
 use Codeception\Test\Unit;
+use Exception;
 use Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
 use Generated\Shared\Transfer\CmsBlockTransfer;
 use Generated\Shared\Transfer\StoreRelationTransfer;
+use Propel\Runtime\Exception\PropelException;
 use Spryker\Zed\CmsBlock\Business\CmsBlockFacadeInterface;
+use Spryker\Zed\CmsBlock\Business\KeyProvider\CmsBlockKeyProviderInterface;
+use Spryker\Zed\CmsBlock\Business\Model\CmsBlockGlossaryWriterInterface;
+use Spryker\Zed\CmsBlock\Business\Model\CmsBlockMapperInterface;
+use Spryker\Zed\CmsBlock\Business\Model\CmsBlockStoreRelationWriterInterface;
+use Spryker\Zed\CmsBlock\Business\Model\CmsBlockTemplateManagerInterface;
+use Spryker\Zed\CmsBlock\Business\Model\CmsBlockWriter;
+use Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToTouchInterface;
+use Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface;
 
 /**
  * Auto-generated group annotations
@@ -266,6 +276,97 @@ class CmsBlockFacadeTest extends Unit
         // Assert
         sort($resultIdStores);
         $this->assertEquals($expectedIdStores, $resultIdStores);
+    }
+
+    public function testGivenGeneratedKeyAlreadyExistsWhenCreatingCmsBlockThenKeyIsRegeneratedAndBlockIsPersisted(): void
+    {
+        // Arrange
+        $existingKey = 'blck-collision-' . uniqid('', true);
+        $freeKey = 'blck-free-' . uniqid('', true);
+        $this->tester->haveCmsBlock([CmsBlockTransfer::KEY => $existingKey]);
+
+        $cmsBlockTemplateTransfer = $this->tester->haveCmsBlockTemplate();
+        $cmsBlockTransfer = (new CmsBlockTransfer())
+            ->setName('Race recovery block ' . uniqid('', true))
+            ->setFkTemplate($cmsBlockTemplateTransfer->getIdCmsBlockTemplate());
+
+        $keyProviderStub = $this->createMock(CmsBlockKeyProviderInterface::class);
+        $keyProviderStub->method('generateKey')->willReturnOnConsecutiveCalls($existingKey, $freeKey);
+        $this->tester->mockFactoryMethod('createCmsBlockKeyProvider', $keyProviderStub);
+
+        // Act
+        /** @var \Spryker\Zed\CmsBlock\Business\CmsBlockBusinessFactory $cmsBlockBusinessFactory */
+        $cmsBlockBusinessFactory = $this->tester->getFactory();
+        $cmsBlockBusinessFactory->createCmsBlockWrite()->createCmsBlock($cmsBlockTransfer);
+
+        // Assert
+        $this->assertSame($freeKey, $cmsBlockTransfer->getKey());
+        $this->assertNotEmpty($cmsBlockTransfer->getIdCmsBlock());
+    }
+
+    public function testGivenIntegrityViolationOnNonKeyConstraintWhenCreatingCmsBlockThenExceptionIsSurfacedWithoutRetry(): void
+    {
+        // Arrange
+        $name = 'Duplicate name ' . uniqid('', true);
+        $this->tester->haveCmsBlock([CmsBlockTransfer::NAME => $name]);
+
+        $cmsBlockTemplateTransfer = $this->tester->haveCmsBlockTemplate();
+        $cmsBlockTransfer = (new CmsBlockTransfer())
+            ->setName($name)
+            ->setFkTemplate($cmsBlockTemplateTransfer->getIdCmsBlockTemplate());
+
+        $keyProviderStub = $this->createMock(CmsBlockKeyProviderInterface::class);
+        $keyProviderStub->expects($this->once())->method('generateKey')->willReturn('blck-free-' . uniqid('', true));
+        $this->tester->mockFactoryMethod('createCmsBlockKeyProvider', $keyProviderStub);
+
+        // Assert
+        $this->expectException(PropelException::class);
+
+        // Act
+        /** @var \Spryker\Zed\CmsBlock\Business\CmsBlockBusinessFactory $cmsBlockBusinessFactory */
+        $cmsBlockBusinessFactory = $this->tester->getFactory();
+        $cmsBlockBusinessFactory->createCmsBlockWrite()->createCmsBlock($cmsBlockTransfer);
+    }
+
+    public function testGivenNonIntegrityViolationWhenCreatingCmsBlockThenExceptionIsSurfacedWithoutRetry(): void
+    {
+        // Arrange
+        $keyProviderStub = $this->createMock(CmsBlockKeyProviderInterface::class);
+        $keyProviderStub->expects($this->once())->method('generateKey')->willReturn('blck-free-' . uniqid('', true));
+
+        $nonIntegrityViolation = new PropelException('write failed', 0, new Exception('deadlock detected', 40001));
+        $cmsBlockWriter = $this->createCmsBlockWriterWithFailingTransaction($keyProviderStub, $nonIntegrityViolation);
+
+        $cmsBlockTransfer = (new CmsBlockTransfer())->setFkTemplate(1);
+
+        // Assert
+        $this->expectException(PropelException::class);
+
+        // Act
+        $cmsBlockWriter->createCmsBlock($cmsBlockTransfer);
+    }
+
+    protected function createCmsBlockWriterWithFailingTransaction(
+        CmsBlockKeyProviderInterface $cmsBlockKeyProvider,
+        PropelException $propelException
+    ): CmsBlockWriter {
+        $cmsBlockWriterMock = $this->getMockBuilder(CmsBlockWriter::class)
+            ->setConstructorArgs([
+                $this->createMock(CmsBlockQueryContainerInterface::class),
+                $this->createMock(CmsBlockMapperInterface::class),
+                $this->createMock(CmsBlockGlossaryWriterInterface::class),
+                $this->createMock(CmsBlockStoreRelationWriterInterface::class),
+                $this->createMock(CmsBlockToTouchInterface::class),
+                $this->createMock(CmsBlockTemplateManagerInterface::class),
+                [],
+                $cmsBlockKeyProvider,
+            ])
+            ->onlyMethods(['handleDatabaseTransaction'])
+            ->getMock();
+
+        $cmsBlockWriterMock->method('handleDatabaseTransaction')->willThrowException($propelException);
+
+        return $cmsBlockWriterMock;
     }
 
     protected function createCmsBlockFacade(): CmsBlockFacadeInterface

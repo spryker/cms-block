@@ -7,7 +7,9 @@
 
 namespace Spryker\Shared\CmsBlock;
 
-class CmsBlockConfig
+use Spryker\Shared\Kernel\AbstractSharedConfig;
+
+class CmsBlockConfig extends AbstractSharedConfig
 {
     /**
      * Specification
