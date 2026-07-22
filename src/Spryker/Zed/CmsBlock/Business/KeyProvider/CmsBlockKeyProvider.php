@@ -12,43 +12,71 @@ use Spryker\Zed\CmsBlock\Persistence\CmsBlockRepositoryInterface;
 
 class CmsBlockKeyProvider implements CmsBlockKeyProviderInterface
 {
-    /**
-     * @var string
-     */
-    protected const KEY_GENERATOR_PREFIX = 'blck';
+    protected const string KEY_GENERATOR_PREFIX = 'blck';
 
-    /**
-     * @var int
-     */
-    protected const KEY_GENERATOR_ITERATION_LIMIT = 10;
+    protected const int KEY_GENERATOR_ITERATION_LIMIT = 10;
 
-    /**
-     * @var \Spryker\Zed\CmsBlock\Persistence\CmsBlockRepositoryInterface
-     */
-    protected $cmsBlockRepository;
+    protected const int KEY_RANDOM_BYTE_LENGTH = 16;
 
-    public function __construct(CmsBlockRepositoryInterface $cmsBlockRepository)
+    public function __construct(protected CmsBlockRepositoryInterface $cmsBlockRepository)
     {
-        $this->cmsBlockRepository = $cmsBlockRepository;
     }
 
     public function generateKey(): string
     {
-        return $this->getMaxIdBasedKey();
+        return $this->generateUniqueKey();
     }
 
     public function generateKeyByIdCmsBlock(int $idCmsBlock): string
     {
-        $keyCandidate = $this->suggestCandidate($idCmsBlock);
+        $keyCandidate = $this->suggestCandidateByIdCmsBlock($idCmsBlock);
 
         if ($this->isCandidateSuitable($keyCandidate)) {
             return $keyCandidate;
         }
 
-        return $this->getMaxIdBasedKey();
+        return $this->generateUniqueKey();
     }
 
     /**
+     * Keys use a 128-bit cryptographically random suffix, so two concurrent writers deriving the
+     * same value is vanishingly unlikely (unlike the previous `max(id) + 1` scheme, which raced
+     * deterministically under parallel inserts). The pre-write suitability check filters out a
+     * collision with an already-persisted key before it can reach an INSERT and poison the
+     * surrounding transaction; the unique constraint on the column remains the final backstop.
+     *
+     * @throws \Spryker\Zed\CmsBlock\Business\Exception\CmsBlockKeyNotCreatedException
+     *
+     * @return string
+     */
+    protected function generateUniqueKey(): string
+    {
+        $attempt = 0;
+        do {
+            if ($attempt >= static::KEY_GENERATOR_ITERATION_LIMIT) {
+                throw new CmsBlockKeyNotCreatedException('Cannot create key: maximum iterations threshold met.');
+            }
+
+            $candidate = $this->generateRandomCandidate();
+            $attempt++;
+        } while (!$this->isCandidateSuitable($candidate));
+
+        return $candidate;
+    }
+
+    protected function generateRandomCandidate(): string
+    {
+        return sprintf('%s-%s', static::KEY_GENERATOR_PREFIX, bin2hex(random_bytes(max(1, static::KEY_RANDOM_BYTE_LENGTH))));
+    }
+
+    protected function suggestCandidateByIdCmsBlock(int $idCmsBlock): string
+    {
+        return sprintf('%s-%d', static::KEY_GENERATOR_PREFIX, $idCmsBlock);
+    }
+
+    /**
+     * @deprecated Use {@link generateUniqueKey()} instead. Kept for BC as modules may override or call this directly.
+     *
      * @throws \Spryker\Zed\CmsBlock\Business\Exception\CmsBlockKeyNotCreatedException
      *
      * @return string
@@ -63,17 +91,12 @@ class CmsBlockKeyProvider implements CmsBlockKeyProviderInterface
                 throw new CmsBlockKeyNotCreatedException('Cannot create key: maximum iterations threshold met.');
             }
 
-            $candidate = $this->suggestCandidate($index);
+            $candidate = $this->suggestCandidateByIdCmsBlock($index);
             $index++;
             $attempt++;
         } while (!$this->isCandidateSuitable($candidate));
 
         return $candidate;
-    }
-
-    protected function suggestCandidate(int $index): string
-    {
-        return sprintf('%s-%d', static::KEY_GENERATOR_PREFIX, $index);
     }
 
     protected function isCandidateSuitable(string $candidate): bool

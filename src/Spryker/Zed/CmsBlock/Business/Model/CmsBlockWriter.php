@@ -9,7 +9,6 @@ namespace Spryker\Zed\CmsBlock\Business\Model;
 
 use Generated\Shared\Transfer\CmsBlockTransfer;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlock;
-use Propel\Runtime\Exception\PropelException;
 use Spryker\Shared\CmsBlock\CmsBlockConfig;
 use Spryker\Zed\CmsBlock\Business\Exception\CmsBlockNotFoundException;
 use Spryker\Zed\CmsBlock\Business\KeyProvider\CmsBlockKeyProviderInterface;
@@ -20,12 +19,6 @@ use Spryker\Zed\PropelOrm\Business\Transaction\DatabaseTransactionHandlerTrait;
 class CmsBlockWriter implements CmsBlockWriterInterface
 {
     use DatabaseTransactionHandlerTrait;
-
-    protected const int KEY_COLLISION_RETRY_LIMIT = 3;
-
-    protected const string DB_INTEGRITY_VIOLATION_ERROR_CODE_PREFIX = '23';
-
-    protected const string DB_KEY_CONSTRAINT_NAME = 'spy_cms_block-key';
 
     /**
      * @var \Spryker\Zed\CmsBlock\Persistence\CmsBlockQueryContainerInterface
@@ -141,41 +134,16 @@ class CmsBlockWriter implements CmsBlockWriterInterface
     {
         $cmsBlockTransfer->requireFkTemplate();
 
-        $isKeyProvidedByCaller = (bool)$cmsBlockTransfer->getKey();
-        if (!$isKeyProvidedByCaller) {
+        if (!$cmsBlockTransfer->getKey()) {
             $cmsBlockTransfer->setKey($this->cmsBlockKeyProvider->generateKey());
         }
 
-        $attempt = 0;
-        while (true) {
-            try {
-                $this->handleDatabaseTransaction(function () use ($cmsBlockTransfer) {
-                    $this->createCmsBlockTransaction($cmsBlockTransfer);
-                    $this->updateCmsBlockPluginsTransaction($cmsBlockTransfer);
-                });
+        $this->handleDatabaseTransaction(function () use ($cmsBlockTransfer) {
+            $this->createCmsBlockTransaction($cmsBlockTransfer);
+            $this->updateCmsBlockPluginsTransaction($cmsBlockTransfer);
+        });
 
-                return $cmsBlockTransfer;
-            } catch (PropelException $propelException) {
-                if (
-                    $isKeyProvidedByCaller
-                    || $attempt >= static::KEY_COLLISION_RETRY_LIMIT
-                    || !$this->isGeneratedKeyConstraintViolation($propelException)
-                ) {
-                    throw $propelException;
-                }
-
-                $cmsBlockTransfer->setKey($this->cmsBlockKeyProvider->generateKey());
-                $attempt++;
-            }
-        }
-    }
-
-    protected function isGeneratedKeyConstraintViolation(PropelException $propelException): bool
-    {
-        $causeException = $propelException->getPrevious() ?? $propelException;
-
-        return str_starts_with((string)$causeException->getCode(), static::DB_INTEGRITY_VIOLATION_ERROR_CODE_PREFIX)
-            && str_contains($causeException->getMessage(), static::DB_KEY_CONSTRAINT_NAME);
+        return $cmsBlockTransfer;
     }
 
     /**
