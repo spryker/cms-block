@@ -8,7 +8,9 @@
 namespace Spryker\Zed\CmsBlock\Communication\Twig;
 
 use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
+use Spryker\Shared\Twig\Sandbox\TwigSandboxRendererInterface;
 use Spryker\Shared\Twig\TwigFunctionProvider;
+use Spryker\Zed\CmsBlock\CmsBlockConfig;
 use Spryker\Zed\CmsBlock\Communication\Exception\MissingCmsBlockException;
 use Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToStoreFacadeInterface;
 use Spryker\Zed\CmsBlock\Persistence\CmsBlockRepositoryInterface;
@@ -33,7 +35,9 @@ class RenderCmsBlockAsTwigFunctionProvider extends TwigFunctionProvider
 
     public function __construct(
         CmsBlockRepositoryInterface $cmsBlockRepository,
-        CmsBlockToStoreFacadeInterface $storeFacade
+        CmsBlockToStoreFacadeInterface $storeFacade,
+        protected CmsBlockConfig $cmsBlockConfig,
+        protected TwigSandboxRendererInterface $twigSandboxRenderer
     ) {
         $this->cmsBlockRepository = $cmsBlockRepository;
         $this->storeFacade = $storeFacade;
@@ -109,13 +113,27 @@ class RenderCmsBlockAsTwigFunctionProvider extends TwigFunctionProvider
             /** @var \Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer $translationTransfer */
             $translationTransfer = $glossaryPlaceholderTransfer->getTranslations()
                 ->offsetGet(0);
-            $placeholderTemplate = $translationTransfer->getTranslation();
-            $placeholdersContent[$glossaryPlaceholderTransfer->getPlaceholder()] = $environment
-                ->createTemplate($placeholderTemplate)
-                ->render($templateContext);
+            $placeholderTemplate = $translationTransfer->getTranslationOrFail();
+            $placeholdersContent[$glossaryPlaceholderTransfer->getPlaceholder()] = $this->renderPlaceholderTemplate(
+                $environment,
+                $placeholderTemplate,
+                $templateContext,
+            );
         }
 
         return $placeholdersContent;
+    }
+
+    /**
+     * @param array<mixed> $templateContext
+     */
+    protected function renderPlaceholderTemplate(Environment $environment, string $placeholderTemplate, array $templateContext): string
+    {
+        if ($this->cmsBlockConfig->isPlaceholderTwigSandboxEnabled()) {
+            return $this->twigSandboxRenderer->render($environment, $placeholderTemplate, $templateContext);
+        }
+
+        return $environment->createTemplate($placeholderTemplate)->render($templateContext);
     }
 
     /**

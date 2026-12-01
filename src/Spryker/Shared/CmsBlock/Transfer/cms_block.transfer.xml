@@ -73,4 +73,21 @@
     <transfer name="AclEntityMetadataCollection">
         <property name="collection" type="array" singular="aclEntityMetadata" associative="true"/>
     </transfer>
+
+    <transfer name="ConfigurationSetting" strict="true">
+        <property name="key" type="string"/>
+        <property name="isSecret" type="bool"/>
+    </transfer>
+
+    <transfer name="ConfigurationSettingCriteria" strict="true">
+        <property name="configurationSettingConditions" type="ConfigurationSettingConditions"/>
+    </transfer>
+
+    <transfer name="ConfigurationSettingConditions" strict="true">
+        <property name="settingKeys" type="string[]" singular="settingKey"/>
+    </transfer>
+
+    <transfer name="ConfigurationSettingCollection" strict="true">
+        <property name="settings" type="ConfigurationSetting[]" singular="setting"/>
+    </transfer>
 </transfers>

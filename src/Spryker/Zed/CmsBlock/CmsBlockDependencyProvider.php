@@ -13,6 +13,7 @@ use Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToLocaleBridge;
 use Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToStoreFacadeBridge;
 use Spryker\Zed\CmsBlock\Dependency\Facade\CmsBlockToTouchBridge;
 use Spryker\Zed\CmsBlock\Dependency\QueryContainer\CmsBlockToGlossaryQueryContainerBridge;
+use Spryker\Zed\Configuration\Business\ConfigurationFacadeInterface;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Container;
 
@@ -46,6 +47,8 @@ class CmsBlockDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const FACADE_STORE = 'FACADE_STORE';
 
+    public const string FACADE_CONFIGURATION = 'FACADE_CONFIGURATION';
+
     /**
      * @var string
      */
@@ -73,6 +76,23 @@ class CmsBlockDependencyProvider extends AbstractBundleDependencyProvider
     {
         $container = parent::provideCommunicationLayerDependencies($container);
         $container = $this->addStoreFacade($container);
+        $container = $this->addConfigurationFacade($container);
+
+        return $container;
+    }
+
+    /**
+     * The Configuration module is optional. Without it, there are no secret settings to restrict.
+     */
+    protected function addConfigurationFacade(Container $container): Container
+    {
+        $container->set(static::FACADE_CONFIGURATION, function (Container $container): ?ConfigurationFacadeInterface {
+            if (!interface_exists(ConfigurationFacadeInterface::class)) {
+                return null;
+            }
+
+            return $container->getLocator()->configuration()->facade();
+        });
 
         return $container;
     }
