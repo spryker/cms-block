@@ -161,6 +161,8 @@ class CmsBlockDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\CmsBlockExtension\Dependency\Plugin\CmsBlockUpdatePluginInterface>
      */
     protected function getCmsBlockUpdatePlugins(): array
