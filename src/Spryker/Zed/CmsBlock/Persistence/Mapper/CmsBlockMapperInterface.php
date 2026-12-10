@@ -7,8 +7,10 @@
 
 namespace Spryker\Zed\CmsBlock\Persistence\Mapper;
 
+use Generated\Shared\Transfer\CmsBlockCollectionTransfer;
 use Generated\Shared\Transfer\CmsBlockTransfer;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlock;
+use Propel\Runtime\Collection\Collection;
 
 interface CmsBlockMapperInterface
 {
@@ -17,4 +19,14 @@ interface CmsBlockMapperInterface
     public function mapCmsBlockEntityWithRelatedEntitiesToCmsBlockTransfer(
         SpyCmsBlock $cmsBlockEntity
     ): CmsBlockTransfer;
+
+    /**
+     * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\CmsBlock\Persistence\SpyCmsBlock> $cmsBlockEntities
+     * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\Glossary\Persistence\SpyGlossaryTranslation> $glossaryTranslationEntities
+     */
+    public function mapCmsBlockEntitiesToCmsBlockCollectionTransfer(
+        Collection $cmsBlockEntities,
+        Collection $glossaryTranslationEntities,
+        CmsBlockCollectionTransfer $cmsBlockCollectionTransfer
+    ): CmsBlockCollectionTransfer;
 }

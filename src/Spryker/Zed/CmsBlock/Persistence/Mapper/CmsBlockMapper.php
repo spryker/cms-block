@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\CmsBlock\Persistence\Mapper;
 
+use ArrayObject;
+use Generated\Shared\Transfer\CmsBlockCollectionTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
@@ -16,6 +18,7 @@ use Orm\Zed\CmsBlock\Persistence\SpyCmsBlock;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMapping;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate;
 use Orm\Zed\Glossary\Persistence\SpyGlossaryTranslation;
+use Propel\Runtime\Collection\Collection;
 
 class CmsBlockMapper implements CmsBlockMapperInterface
 {
@@ -55,6 +58,69 @@ class CmsBlockMapper implements CmsBlockMapperInterface
         return $cmsBlockTransfer->setGlossary($cmsBlockGlossaryTransfer);
     }
 
+    /**
+     * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\CmsBlock\Persistence\SpyCmsBlock> $cmsBlockEntities
+     * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\Glossary\Persistence\SpyGlossaryTranslation> $glossaryTranslationEntities
+     */
+    public function mapCmsBlockEntitiesToCmsBlockCollectionTransfer(
+        Collection $cmsBlockEntities,
+        Collection $glossaryTranslationEntities,
+        CmsBlockCollectionTransfer $cmsBlockCollectionTransfer
+    ): CmsBlockCollectionTransfer {
+        $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey = [];
+        foreach ($glossaryTranslationEntities as $glossaryTranslationEntity) {
+            $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey[$glossaryTranslationEntity->getFkGlossaryKey()][] = $this->mapGlossaryTranslationEntityToCmsBlockGlossaryPlaceholderTranslationTransfer(
+                $glossaryTranslationEntity,
+                new CmsBlockGlossaryPlaceholderTranslationTransfer(),
+            );
+        }
+
+        foreach ($cmsBlockEntities as $cmsBlockEntity) {
+            $cmsBlockCollectionTransfer->addCmsBlocks(
+                $this->mapCmsBlockEntityWithPlaceholderTranslationsToCmsBlockTransfer(
+                    $cmsBlockEntity,
+                    $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey,
+                ),
+            );
+        }
+
+        return $cmsBlockCollectionTransfer;
+    }
+
+    /**
+     * @param array<int, array<\Generated\Shared\Transfer\CmsBlockGlossaryPlaceholderTranslationTransfer>> $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey
+     */
+    protected function mapCmsBlockEntityWithPlaceholderTranslationsToCmsBlockTransfer(
+        SpyCmsBlock $cmsBlockEntity,
+        array $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey
+    ): CmsBlockTransfer {
+        $cmsBlockTransfer = $this->mapCmsBlockEntityToTransfer($cmsBlockEntity);
+        $cmsBlockTemplateEntity = $cmsBlockEntity->getCmsBlockTemplate();
+
+        if ($cmsBlockTemplateEntity !== null) {
+            $cmsBlockTransfer->setCmsBlockTemplate(
+                $this->mapCmsBlockTemplateEntityToTransfer($cmsBlockTemplateEntity, new CmsBlockTemplateTransfer()),
+            );
+        }
+
+        if ($cmsBlockEntity->getSpyCmsBlockGlossaryKeyMappings()->count() === 0) {
+            return $cmsBlockTransfer;
+        }
+
+        $cmsBlockGlossaryTransfer = new CmsBlockGlossaryTransfer();
+        foreach ($cmsBlockEntity->getSpyCmsBlockGlossaryKeyMappings() as $cmsBlockGlossaryKeyMappingEntity) {
+            $cmsBlockGlossaryTransfer->addGlossaryPlaceholder(
+                (new CmsBlockGlossaryPlaceholderTransfer())
+                    ->fromArray($cmsBlockGlossaryKeyMappingEntity->toArray(), true)
+                    ->setTranslations(new ArrayObject(
+                        $cmsBlockGlossaryPlaceholderTranslationTransfersByIdGlossaryKey[$cmsBlockGlossaryKeyMappingEntity->getFkGlossaryKey()] ?? [],
+                    )),
+            );
+        }
+
+        return $cmsBlockTransfer->setGlossary($cmsBlockGlossaryTransfer);
+    }
+
     protected function mapCmsBlockGlossaryKeyMappingsEntityToCmsBlockGlossaryPlaceholderTransfer(
         SpyCmsBlockGlossaryKeyMapping $cmsBlockGlossaryKeyMappingsEntity,
         CmsBlockGlossaryPlaceholderTransfer $cmsBlockGlossaryPlaceholderTransfer
@@ -85,7 +151,9 @@ class CmsBlockMapper implements CmsBlockMapperInterface
     ): CmsBlockGlossaryPlaceholderTranslationTransfer {
         $cmsBlockGlossaryPlaceholderTranslationTransfer->fromArray($glossaryTranslationEntity->toArray(), true);
 
-        return $cmsBlockGlossaryPlaceholderTranslationTransfer->setTranslation($glossaryTranslationEntity->getValue());
+        return $cmsBlockGlossaryPlaceholderTranslationTransfer
+            ->setTranslation($glossaryTranslationEntity->getValue())
+            ->setLocaleName($glossaryTranslationEntity->getLocale()->getLocaleName());
     }
 
     protected function mapCmsBlockTemplateEntityToTransfer(

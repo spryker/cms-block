@@ -11,6 +11,7 @@ use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockGlossaryKeyMappingQuery;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockQuery;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockStoreQuery;
 use Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplateQuery;
+use Orm\Zed\Glossary\Persistence\SpyGlossaryTranslationQuery;
 use Spryker\Zed\CmsBlock\Persistence\Mapper\CmsBlockMapper;
 use Spryker\Zed\CmsBlock\Persistence\Mapper\CmsBlockMapperInterface;
 use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
@@ -40,6 +41,11 @@ class CmsBlockPersistenceFactory extends AbstractPersistenceFactory
     public function createCmsBlockStoreQuery(): SpyCmsBlockStoreQuery
     {
         return SpyCmsBlockStoreQuery::create();
+    }
+
+    public function createGlossaryTranslationQuery(): SpyGlossaryTranslationQuery
+    {
+        return SpyGlossaryTranslationQuery::create();
     }
 
     public function createCmsBlockMapper(): CmsBlockMapperInterface

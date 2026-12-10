@@ -74,6 +74,21 @@
         <property name="collection" type="array" singular="aclEntityMetadata" associative="true"/>
     </transfer>
 
+    <transfer name="CmsBlockConditions" strict="true">
+        <property name="cmsBlockNames" type="string[]" singular="cmsBlockName"/>
+        <property name="cmsBlockKeys" type="string[]" singular="cmsBlockKey"/>
+        <property name="storeNames" type="string[]" singular="storeName"/>
+        <property name="localeNames" type="string[]" singular="localeName"/>
+    </transfer>
+
+    <transfer name="CmsBlockCriteria">
+        <property name="cmsBlockConditions" type="CmsBlockConditions"/>
+    </transfer>
+
+    <transfer name="CmsBlockCollection">
+        <property name="cmsBlocks" type="CmsBlock[]" singular="cmsBlocks"/>
+    </transfer>
+
     <transfer name="ConfigurationSetting" strict="true">
         <property name="key" type="string"/>
         <property name="isSecret" type="bool"/>

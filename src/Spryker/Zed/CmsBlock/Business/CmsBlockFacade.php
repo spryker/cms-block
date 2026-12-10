@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\CmsBlock\Business;
 
+use Generated\Shared\Transfer\CmsBlockCollectionTransfer;
+use Generated\Shared\Transfer\CmsBlockCriteriaTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
 use Generated\Shared\Transfer\CmsBlockTemplateTransfer;
 use Generated\Shared\Transfer\CmsBlockTransfer;
@@ -199,5 +201,15 @@ class CmsBlockFacade extends AbstractFacade implements CmsBlockFacadeInterface
         return $this->getFactory()
             ->createCmsBlockTemplateManager()
             ->hasTemplateFileById($idCmsBlockTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
+    public function getCmsBlockCollection(CmsBlockCriteriaTransfer $cmsBlockCriteriaTransfer): CmsBlockCollectionTransfer
+    {
+        return $this->getRepository()->getCmsBlockCollection($cmsBlockCriteriaTransfer);
     }
 }

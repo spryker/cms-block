@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\CmsBlock\Business;
 
+use Generated\Shared\Transfer\CmsBlockCollectionTransfer;
+use Generated\Shared\Transfer\CmsBlockCriteriaTransfer;
 use Generated\Shared\Transfer\CmsBlockGlossaryTransfer;
 use Generated\Shared\Transfer\CmsBlockTemplateTransfer;
 use Generated\Shared\Transfer\CmsBlockTransfer;
@@ -162,4 +164,19 @@ interface CmsBlockFacadeInterface
      * @return bool
      */
     public function hasTemplateFileById(int $idCmsBlockTemplate): bool;
+
+    /**
+     * Specification:
+     * - Returns CMS blocks matching `CmsBlockCriteria.cmsBlockConditions`.
+     * - Applies each of `cmsBlockNames`, `cmsBlockKeys` and `storeNames` only when it is set.
+     * - Each list uses IN semantics and the lists are AND-ed together. Without conditions all CMS blocks are returned.
+     * - Hydrates each block with its `cmsBlockTemplate` and its `glossary` placeholders.
+     * - Narrows the translations of each placeholder to the locales of `localeNames` when it is set, otherwise returns the translations of all locales.
+     * - `localeNames` never removes a block or a placeholder. A placeholder without a translation in the requested locales has an empty `translations` list.
+     * - Each translation carries its `localeName` and `fkLocale`.
+     * - Does NOT filter on `isActive`, `validFrom` or `validTo`. The values are hydrated onto the transfer.
+     *
+     * @api
+     */
+    public function getCmsBlockCollection(CmsBlockCriteriaTransfer $cmsBlockCriteriaTransfer): CmsBlockCollectionTransfer;
 }
